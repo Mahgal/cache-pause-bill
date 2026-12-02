@@ -1,0 +1,18 @@
+cache-pause-bill  examples/session.csv  (input $2.00/1M, read 0.05x, write 1.25x)
+8 turns, 7 pauses priced
+------------------------------------------------------------------------
+Actual bill at 5-min TTL      $1.7349
+Same pauses at 30-min TTL     $0.7029   (avoidable $1.0320)
+Claude 1-hour TTL option      $1.0479   (writes at 2.0x)
+Cache rebuilds after pauses   $1.6500  = 95.1% of the bill
+
+Rebuild cost by pause length:
+  5-10 min     1 pause(s)  $0.5250
+  10-30 min    1 pause(s)  $0.5500
+  30-60 min    0 pause(s)  $0.0000
+  >60 min      1 pause(s)  $0.5750
+
+Most expensive pauses:
+  morning: 83.0 min away, 230,000 prefix tokens -> $0.5750 rebuild
+  morning: 22.0 min away, 220,000 prefix tokens -> $0.5500 rebuild
+  morning: 8.0 min away, 210,000 prefix tokens -> $0.5250 rebuild
